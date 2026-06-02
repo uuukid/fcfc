@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>猜数字小游戏</title>
+<style>
+  body { font-family: sans-serif; text-align: center; margin-top: 80px; background: #f4f4f4; }
+  h1 { color: #333; }
+  input { padding: 8px; font-size: 16px; width: 120px; }
+  button { padding: 8px 16px; font-size: 16px; cursor: pointer; }
+  #msg { margin-top: 20px; font-size: 18px; min-height: 24px; }
+</style>
+</head>
+<body>
+  <h1>猜数字 1 - 100</h1>
+  <p>我想了一个数字,你来猜猜看</p>
+  <input type="number" id="guess" min="1" max="100" placeholder="输入数字">
+  <button onclick="check()">猜</button>
+  <button onclick="reset()">重来</button>
+  <div id="msg"></div>
+  <p>已猜次数: <span id="count">0</span></p>
+
+<script>
+  let answer = Math.floor(Math.random() * 100) + 1;
+  let count = 0;
+
+  function check() {
+    const input = document.getElementById('guess');
+    const msg = document.getElementById('msg');
+    const num = parseInt(input.value);
+    if (isNaN(num) || num < 1 || num > 100) {
+      msg.textContent = '请输入 1 到 100 的数字';
+      msg.style.color = 'orange';
+      return;
+    }
+    count++;
+    document.getElementById('count').textContent = count;
+    if (num === answer) {
+      msg.textContent = `答对了!答案就是 ${answer},你猜了 ${count} 次`;
+      msg.style.color = 'green';
+    } else if (num < answer) {
+      msg.textContent = '太小了';
+      msg.style.color = 'blue';
+    } else {
+      msg.textContent = '太大了';
+      msg.style.color = 'red';
+    }
+    input.value = '';
+    input.focus();
+  }
+
+  function reset() {
+    answer = Math.floor(Math.random() * 100) + 1;
+    count = 0;
+    document.getElementById('count').textContent = 0;
+    document.getElementById('msg').textContent = '';
+    document.getElementById('guess').value = '';
+  }
+
+  document.getElementById('guess').addEventListener('keydown', e => {
+    if (e.key === 'Enter') check();
+  });
+</script>
+</body>
+</html>
